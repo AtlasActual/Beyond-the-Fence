@@ -110,6 +110,13 @@ python3 build/run.py launch dev --mod
 
 Use `python3 build/run.py --help` for all build and launch options.
 
+## Disclaimer
+
+This version of Beyond the Fence was completed in March 2026 and has not been actively developed since. I decided to release it because I played it with friends and found it stable, enjoyable, and a meaningful improvement over the original Across the Fence experience.
+
+A great deal of time and effort went into this project, and I believe it is worth sharing with the community. However, please do not expect active support, updates, or fixes in the near future. I am currently too busy to maintain it properly. For that reason, it is being released here rather than on the Steam Workshop.
+
+
 ## Credits, lineage, and licence
 
 Beyond the Fence is an independently maintained fork built on the excellent foundation of [Savage Game Design's Across the Fence](https://github.com/Savage-Game-Design/Across-the-Fence). The original project and the creators of the S.O.G. Prairie Fire experience deserve the credit for that foundation.
