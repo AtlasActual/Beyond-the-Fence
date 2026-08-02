@@ -1,116 +1,121 @@
-# Across the Fence - Arma 3 Mission and Mod
-<a rel="license" href="https://www.bohemia.net/community/licenses/arma-public-license-share-alike" target="_blank" ><img src="https://data.bistudio.com/images/license/APL-SA.png" ><br>This work is licensed under the Public License Share Alike</a>
+# Beyond the Fence
 
-Across the Fence, a dynamic recon experience for individuals and teams of up to 6 players.
+> **More missions. More ways to specialize. More reasons to fear the jungle.**
 
-Inspired by the namesake book from RT Idaho One-Zero and SOG Prairie Fire adviser John “Tilt” Stryker Meyer, in Across the Fence you'll explore hostile NVA territory to investigate and locate enemy sites, before you try to extract safely and prepare for the next mission.
+**Beyond the Fence** is a player-focused expansion of [Across the Fence](https://github.com/Savage-Game-Design/Across-the-Fence) for **Arma 3: S.O.G. Prairie Fire**. It keeps the tense, behind-enemy-lines recon that made the original special, then builds it into a fuller MACV-SOG campaign with distinct operations, a living area of operations, meaningful roles, and consequences that follow the team from insertion to extraction.
 
-As you gain experience fighting the NVA, you'll develop your skills and abilities while gaining access to new weapons and equipment.
+If you enjoyed Across the Fence, this is the version to deploy with.
 
+## What makes it Beyond the Fence?
 
-## Building
+| | Original *Across the Fence* | **Beyond the Fence** |
+| --- | --- | --- |
+| **Mission loop** | Dynamic reconnaissance and site scouting | Recon is only the beginning: run purpose-built rescue, prisoner-capture, reinforcement, and scouting operations |
+| **Operations** | A familiar recon assignment | **Bright Light**, **Prisoner Snatch**, **Hatchet Force**, and expanded Scouting missions, each with its own objectives, pacing, and rewards |
+| **The jungle** | Enemy territory to navigate | A living AO with civilians, wildlife, road and river traffic, work parties, bicycle couriers and convoys, checkpoints, and wire-tap opportunities |
+| **Stealth and pressure** | Stay quiet and get home | Radio check-ins, enemy jamming, civilian reporting, tracking, alertness, and compromised LZs make every decision carry weight |
+| **Your operator** | Broad character progression | Deeper role identity, advanced training, expanded active and passive skills, saved skill presets, and skill respec support |
+| **Team tools** | Standard mission support | A skill wheel, immediate-extraction controls, RON voting, enhanced radio support, CAS options, mortar pressure, and mission-aware UI |
+| **Debrief** | Survive and earn XP | Operation-specific milestones recognize what your team actually accomplished—rescues, captures, site intelligence, casualties, and more |
 
-### Overview
+This is not a cosmetic fork. Beyond the Fence changes what a deployment can become: the team you reinforce may be hanging on by a thread, the extraction zone may already be compromised, and the quiet village you pass may be deciding whether to report you.
 
-In order to streamline building, the project can be built as both a mission, and as a set of mods (client, server, mission)
+## Choose your operation
 
-This is facilitated by having a custom folder structure, which is compiled into the usual Arma folder structure by the build tools.
+### Bright Light — bring them home
 
-Currently, the client mod is not used. 
+Search for a missing SOG operator or downed pilot. Track the scene, follow the evidence, secure the survivor, and get them to the helicopter before the NVA closes in.
 
-### Project structure
+### Prisoner Snatch — take the officer alive
 
-The top-level folders are:
+Find a senior PAVN officer, incapacitate—not kill—the target, then carry the prisoner through hostile territory to extraction for interrogation.
 
-`build` - Build tooling
+### Hatchet Force — answer a team in contact
 
-`game` - All gamemode files
+Race to a recon team under attack, stabilize the situation, and pull every survivor out. The longer you take, the worse their odds become.
 
-`mod` - All mod-specific build files (mod.cpp, etc)
+### Scouting — recon with a purpose
 
-Within `game`, we have:
+Photograph equipment, investigate enemy activity, locate officers, follow tracks, and turn observations into intelligence. Quiet, patient teams are rewarded.
 
-#### `assets` 
-Binary assets, such as textures, models, sounds.
+## A more dangerous, more believable AO
 
-#### `configs`
-General-purpose configs. Broken down into `client`, `mission` and `server`.
-Each set of configs is only used in its respective PBO. 
+The forest is no longer just scenery between objectives. Beyond the Fence populates each mission with activity that you need to read, exploit, or avoid:
 
-`config_client.hpp`, `config_mission.hpp` and `config_server.hpp` are the files that are `#include`d in the relevant PBOs, any files added into the folders need to be included in their respective `config_X.hpp` file.
+- Civilians, traffic, animals, work parties, and checkpoints make routes feel inhabited—and can expose you.
+- Wire taps and radio intelligence offer opportunities, while missed check-ins and radio jamming create real operational pressure.
+- Enemy tracking, alertness, patrol behaviour, and compromised landing zones punish sloppy movement and predictable extraction plans.
+- Mission milestones give the debrief meaning: it matters whether you recovered the survivor, captured the officer, photographed the vehicles, or got the whole team home.
 
-#### `functions`
-All functions, for both `client` and `server`. These are organised by functionality. 
+## Become the operator your team needs
 
-The way the build tool *will eventually* work when building as an addon is to search down, looking for `client` and `server` folders, and split them into their appropriate PBOs.
+Build a character around the job at hand. Beyond the Fence expands skills across combat, reconnaissance, medical, RTO, team-leader, and tail-end specialties, with active abilities alongside passives that change how you play.
 
-When building as a mission, all folders are simply copied into the mission.
+Examples include jungle survival and tracking, trap detection and disarmament, casualty care, body concealment and booby traps, target folders, radio intelligence, air-support coordination, and emergency extraction tools. Save loadouts as skill presets, experiment with builds, and respec when the next operation calls for a different approach.
 
-#### `maps`
-One folder for each map the gamemode will be on. Each folder includes the `mission.sqm`, as well as `description_map.inc` which is included into `description.ext` and `MapConfig`, which contains map-specific config stored at `missionConfigFile >> "MapConfig"`.
+## Getting started
 
-One PBO is produced per map.
+1. Install **Arma 3** and the **S.O.G. Prairie Fire** CDLC.
+2. Download the appropriate [Beyond the Fence release](../../releases), or use the source-build instructions below.
+3. Join a Beyond the Fence server, form a recon team, build your operator at the TOC, and create or join an operation at the tactical map.
 
-#### `mission`
-The root of the mission PBO. Includes necessary mission skeleton files, as well as placeholders for files the build system will insret.
+Beyond the Fence supports solo play and cooperative teams of up to 20 players per mission. The default team size is six—the classic recon-team experience—but server hosts can configure it.
 
-Within `mod` we have:
+## Optional mod compatibility
 
-#### `client`
-The client mod build files, including .hemtt config, mod.cpp and the base config.cpp for addons.
+### S.O.G. Nickel Steel — optional, enhanced fire support
 
-#### `server`
-The server mod build files, including .hemtt config mod.cpp and the base config.cpp for addons.
+Beyond the Fence does **not** require S.O.G. Nickel Steel for its core campaign. It is soft-compatible with Nickel Steel: loading it expands the arsenal with additional weapons distributed throughout the progression trees, so those unlocks are earned naturally alongside your operator's other specialisations—not simply handed out at the start. Qualified RTOs also gain access to AC-119K Stinger support, including an orbit pattern and a bomb run, through the Nickel Steel branch of the skill tree.
 
-### Build Setup
+Run without Nickel Steel and the rest of Beyond the Fence—its operations, progression, skills, AI pressure, extraction, and standard Prairie Fire support—remains available. Nickel Steel-specific weapons and skills should be used only when the server and every player have Nickel Steel loaded.
 
-Copy `build/config.example.py` to `build/config.py`, and edit the settings to point to folders on your local system. 
-Copy `build/arma_server.example.hpp` to `build/arma_server.hpp`, and add your Steam64 ID to the `admins` section.
+### Task Force Radio — optional and mission-aware
 
-It's recommended to set the mission output folder to your Arma 3 profile's `mpmissions` folder.
+[Task Force Radio](https://github.com/michail-nikolaev/task-force-arma-3-radio) is also optional. Beyond the Fence detects TFAR at runtime; without it, the TFAR-specific systems quietly stay out of the way and the mission continues to work normally.
 
-#### Required software
-- Python (3.12 or later, must be windows MSC python[^0])
-- HEMTT (On windows: winget hemtt)
+With TFAR loaded, the mission treats radio discipline as part of recon:
 
-### Running the build
+- The arsenal preserves TFAR radios instead of filtering them from player loadouts.
+- TFAR radio backpacks count as a team radio for extraction requests.
+- Sustained direct speech can draw nearby enemy attention, with the danger scaled to the TFAR voice-volume setting.
+- Prolonged radio transmissions can be intercepted, raising the mission's alertness level.
+- Enemy radio-jamming sites degrade both short- and long-range TFAR transmission distance; the closer you are, the worse it gets.
 
-The build will need running each time you update the gamemode. It will copy the files to the specified output directories, with the conventional Arma folder structure.
+TFAR is therefore not merely supported—it adds another layer to the stealth game. Keep chatter brief, use the right voice level, and clear a jammer before you expect reliable comms.
 
-#### Mission
+## Development and self-hosting
 
-To build as a mission, run `python3 build/run.py build`. You likely want to add `--overwrite` to overwrite any existing files in the output folder.
+> **Build-status disclaimer:** The mission `.pbo` build is the only build path that has been tested. The client/server addon-mod path is included for development, but has **never been tested** and should be treated as experimental. Use the mission `.pbo` for a playable server.
 
-The mission (in the output directory) can then be opened in the Arma editor, e.g using `python3 build/run.py launch client --editor`.
+The repository can be built as a mission or as client, server, and mission mods.
 
-Most build commands accept the following options:
-- `--overwrite` - Overwrites any existing files.
-- `--clean` - Removes the existing folder (e.g mod output folders, mission folder)
-- `--version` - Accepts a version in the format: `v<version>@<hash> <text>`, e.g `v1.2.3@abcd indev`. All components are optional, so `@abcd indev` is valid, as is `v1.2.3` or just `indev`.
+### Prerequisites
 
+- Python 3.12 or later (the Windows MSC build)
+- [HEMTT](https://hemtt.dev/) for packed mod builds
+- Arma 3 with S.O.G. Prairie Fire for testing
 
-#### Mod
+Copy `build/config.example.py` to `build/config.py` and point it at your local Arma paths. For server administration, also copy `build/arma_server.example.hpp` to `build/arma_server.hpp` and set your Steam64 ID.
 
-Internally, there are two steps to building as a mod:
-- Copying the gamemode files into the correct folders (client mod, mission, server mod).
-- Building the mods as PBOs using HEMTT.
+```powershell
+# Build a mission folder (add --overwrite when rebuilding)
+python3 build/run.py build
 
-To prepare the mod folders, run `python3 build/run.py build --mod`. This will output the raw mod files into `output/mods`. You can add `--pack` to then to run HEMTT and pack the mods into PBOs.
+# Experimental: build addon-mod folders; add --pack to create PBOs with HEMTT
+python3 build/run.py build --mod --pack
 
-The PBOs can be found in `.hemttout` folder of the mod output path. Typically `output/mods/@<mod_name>/.hemttout`.
+# Run a local development client and server
+python3 build/run.py launch dev --mod
+```
 
-##### Development helpers
+Use `python3 build/run.py --help` for all build and launch options.
 
-The build script provides commands for launching Arma for development:
-- `python3 build/run.py launch client` - Launches the Arma client. Use `--connect` to connect to a local server, or `--editor` to launch straight into the mission in the editor.
-- `python3 build/run.py launch server` - Launches the Arma dedicated server locally. Use `--mod` to automatically build and load the server mod.
-- `python3 build/run.py launch dev` - Runs a development build, then launches the client and server (unless `--no-client` or `--no-server` is used). Use `--mod` to build and load the server mod.
+## Credits, lineage, and licence
 
-The server commands will also:
-- Set up filepatching using HEMTT
-- Symlink the mission into the server's `mpmissions` folder
-- Make the server automatically load the mission
+Beyond the Fence is an independently maintained fork built on the excellent foundation of [Savage Game Design's Across the Fence](https://github.com/Savage-Game-Design/Across-the-Fence). The original project and the creators of the S.O.G. Prairie Fire experience deserve the credit for that foundation.
 
-For further details on build script commands, run `python3 build/run.py --help`. 
+The project is licensed under the [Arma Public License Share Alike](LICENSE-APL-SA.txt). Additional retained-script attribution is listed in [CREDITS.md](CREDITS.md).
 
-[^0]: GCC python builds, such as those distributed by MSYS2's pacman, utilise posix paths and break the build scripts.
+---
+
+*The comparison above refers to the Across the Fence baseline included before the Beyond the Fence mission integration; it is intended to explain the gameplay scope of this fork, not to diminish the original project.*
